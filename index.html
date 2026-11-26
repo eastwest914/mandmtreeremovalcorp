@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tree Removal | M&M Tree Removal Corp</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            color: #333333;
+            background-color: #f9f9f9;
+            line-height: 1.6;
+        }
+
+        a {
+            color: #2c5282;
+            text-decoration: underline;
+        }
+
+        a:hover {
+            color: #1a365d;
+        }
+
+        header {
+            background-color: #ffffff;
+            border-bottom: 1px solid #e2e8f0;
+            padding: 15px 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo-title-group {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-title-group img {
+            max-height: 50px;
+            width: auto;
+        }
+
+        .header-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #1a202c;
+        }
+
+        .header-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.2s;
+        }
+
+        .btn-call {
+            background-color: #2b6cb0;
+            color: #ffffff !important;
+        }
+
+        .btn-call:hover {
+            background-color: #2c5282;
+        }
+
+        .btn-site {
+            background-color: #e2e8f0;
+            color: #2d3748 !important;
+            text-decoration: none;
+        }
+
+        .btn-site:hover {
+            background-color: #cbd5e0;
+        }
+
+        .hero-section {
+            background-color: #ebf8ff;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero-content h1 {
+            font-size: 2.5rem;
+            color: #2b6cb0;
+            margin-bottom: 20px;
+        }
+
+        .hero-content p {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            color: #4a5568;
+        }
+
+        section {
+            padding: 50px 20px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        h2 {
+            font-size: 2rem;
+            color: #2b6cb0;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .about-images {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            align-items: center;
+        }
+
+        /* Images size reduced here */
+        .about-images img {
+            width: 100%;
+            max-width: 380px;
+            max-height: 250px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            object-fit: cover;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .service-card {
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            border-top: 4px solid #2b6cb0;
+        }
+
+        .service-card h3 {
+            font-size: 1.25rem;
+            color: #2d3748;
+            margin-bottom: 12px;
+        }
+
+        .why-choose-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .why-card {
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .why-card h3 {
+            font-size: 1.2rem;
+            color: #2b6cb0;
+            margin-bottom: 10px;
+        }
+
+        .faq-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .faq-item {
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .faq-question {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: #2d3748;
+            margin-bottom: 10px;
+        }
+
+        .map-section {
+            text-align: center;
+        }
+
+        .map-container {
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 400px;
+            border: 0;
+        }
+
+        footer {
+            background-color: #1a202c;
+            color: #e2e8f0;
+            padding: 50px 20px 20px;
+        }
+
+        .footer-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h3 {
+            color: #ffffff;
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+        }
+
+        .footer-col p, .footer-col a {
+            color: #cbd5e0;
+            margin-bottom: 8px;
+            display: block;
+            text-decoration: none;
+        }
+
+        .footer-col a:hover {
+            color: #ffffff;
+            text-decoration: underline;
+        }
+
+        .footer-bottom {
+            max-width: 1100px;
+            margin: 0 auto;
+            text-align: center;
+            border-top: 1px solid #2d3748;
+            padding-top: 20px;
+            font-size: 0.9rem;
+            color: #a0aec0;
+        }
+
+        @media (max-width: 768px) {
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+            .header-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            .logo-title-group {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="logo-title-group">
+                <img src="https://www.mmtreecutting.com/images/logo.png" alt="M&M Tree Removal Corp Logo">
+                <div class="header-title">Tree Removal Specialist | M&M Tree Removal Corp</div>
+            </div>
+            <div class="header-buttons">
+                <a href="tel:347-344-5681" class="btn btn-call">Call: 347-344-5681</a>
+                <a href="http://www.mmtreecutting.com/" target="_blank" class="btn btn-site">Visit Website</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-content">
+            <h1>Safe, Fast & Reliable Tree Removal Services</h1>
+            <p>When you need professional <a href="http://www.mmtreecutting.com/">Tree Removal</a>, trimming, or land clearing in the Bronx, M&M Tree Removal Corp is your top choice. We deliver expert tree care solutions safely, efficiently, and affordably.</p>
+            <div>
+                <a href="http://www.mmtreecutting.com/" class="btn btn-call">Contact Us Today</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section>
+        <h2>About Us</h2>
+        <div class="about-grid">
+            <div>
+                <p>At M&M Tree Removal Corp, we specialize in providing high-quality, professional, and <a href="https://www.google.com/maps?cid=15233596789067481607">Affordable Tree Removal</a> solutions for both residential and commercial property owners across the Bronx and surrounding areas.</p>
+                <br>
+                <p>With years of hands-on experience in the industry, our dedicated arborists and technicians are equipped with modern machinery to handle tree care projects of any size—from routine tree trimming to hazardous tree removal.</p>
+                <br>
+                <p>We pride ourselves on our commitment to safety, structural integrity, and exceptional customer service. As a premier provider of complete <a href="http://www.mmtreecutting.com/">Tree Service</a>, we are dedicated to protecting your property and enhancing its outdoor beauty.</p>
+            </div>
+            <div class="about-images">
+                <img src="https://www.mmtreecutting.com/images/home_page4/gallery_img1.jpg" alt="M&M Tree Removal Gallery 1">
+                <img src="https://www.mmtreecutting.com/images/home_page4/gallery_img2.jpg" alt="M&M Tree Removal Gallery 2">
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Services Section -->
+    <section>
+        <h2>Our Services</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <h3>Residential Tree Removal</h3>
+                <p>Protect your home, yard, and family from overgrown or hazardous trees. Our team safely performs full <a href="http://www.mmtreecutting.com/">Tree Removal Service</a> for residential properties with precision and minimal disruption to your landscape.</p>
+            </div>
+            <div class="service-card">
+                <h3>Commercial Tree Removal</h3>
+                <p>Keep your commercial property safe, tidy, and visually appealing for clients and employees. We offer scalable commercial tree management, including large-scale tree removal and routine safety maintenance.</p>
+            </div>
+            <div class="service-card">
+                <h3>Storm Damage Removal</h3>
+                <p>Severe weather can leave broken limbs or fallen trees endangering your structure. Our rapid response team handles emergency tree cleanup, removing hazardous storm debris quickly and safely.</p>
+            </div>
+            <div class="service-card">
+                <h3>Precision Tree Cutting</h3>
+                <p>Our expert technicians specialize in precise <a href="http://www.mmtreecutting.com/">Tree Cutting</a>, crown reduction, and limb pruning to promote healthy tree growth while eliminating structural risks.</p>
+            </div>
+            <div class="service-card">
+                <h3>Emergency Tree Removal</h3>
+                <p>Tree emergencies can happen at any hour. We provide fast, dependable <a href="http://www.mmtreecutting.com/">Emergency Tree Removal</a> to eliminate immediate safety hazards caused by storms or structural failure.</p>
+            </div>
+            <div class="service-card">
+                <h3>Stump Grinding & Removal</h3>
+                <p>Eliminate unsightly tree stumps and prevent pest infestations. We grind tree stumps below ground level, leaving your lawn smooth, clean, and ready for re-landscaping.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Section -->
+    <section>
+        <h2>Why Choose M&M Tree Removal Corp?</h2>
+        <div class="why-choose-grid">
+            <div class="why-card">
+                <h3>Affordable & Transparent Pricing</h3>
+                <p>We are proud to offer top-rated <a href="http://www.mmtreecutting.com/">Affordable Tree Removal</a> without sacrificing quality or safety. We provide upfront estimates with clear, upfront rates and no hidden fees.</p>
+            </div>
+            <div class="why-card">
+                <h3>Licensed & Experienced Professionals</h3>
+                <p>Our team consists of highly skilled tree care experts equipped with advanced tools and heavy-duty equipment to execute tough removals with complete accuracy and total safety.</p>
+            </div>
+            <div class="why-card">
+                <h3>Prompt & Reliable Service</h3>
+                <p>When you call for <a href="https://www.google.com/maps?cid=15233596789067481607">Tree Removal</a> or emergency assistance in the Bronx, we respond swiftly to inspect, assess, and resolve your tree concerns with complete professionalism.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section>
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-list">
+            <div class="faq-item">
+                <div class="faq-question">1. When should I consider professional Tree Removal for my property?</div>
+                <div class="faq-answer">
+                    <p>You should consider professional <a href="http://www.mmtreecutting.com/">Tree Removal</a> if a tree is dead, dying, severely diseased, leaning dangerously near structures, or if its root system is damaging power lines, sidewalks, or building foundations.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">2. What is the difference between Residential Tree Removal and Commercial Tree Removal?</div>
+                <div class="faq-answer">
+                    <p>Residential Tree Removal focuses on personal yards, driveways, and home protection, whereas Commercial Tree Removal involves larger land areas, multi-family complexes, or commercial properties requiring specialized machinery and coordinated safety protocols.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">3. How quickly can you assist with Emergency Tree Removal and Storm Damage Removal?</div>
+                <div class="faq-answer">
+                    <p>We prioritize emergency calls! Our team delivers fast response times for Storm Damage Removal and <a href="http://www.mmtreecutting.com/">Emergency Tree Removal</a> to secure hazardous trees and prevent further damage to your property.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">4. How much does a professional Tree Removal Service cost?</div>
+                <div class="faq-answer">
+                    <p>Costs depend on tree height, location, complexity, and condition. At M&M Tree Removal Corp, we pride ourselves on providing competitive, <a href="https://www.google.com/maps?cid=15233596789067481607">Affordable Tree Removal</a> options with transparent, free estimates.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">5. Why should I hire an expert for Tree Cutting instead of doing it myself?</div>
+                <div class="faq-answer">
+                    <p>Professional <a href="http://www.mmtreecutting.com/">Tree Cutting</a> requires professional equipment, proper safety gear, and experienced techniques. DIY removals carry high risks of structural damage or severe personal injury, whereas trained arborists ensure complete safety and code compliance.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Find Us Section -->
+    <section class="map-section">
+        <h2>Find Us on Google</h2>
+        <div class="map-container">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3016.4068132073658!2d-73.8985512!3d40.884890299999995!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c235f15ac28b3d%3A0xd3689b918fe60207!2sM%26M%20Tree%20Removal%20Corp!5e0!3m2!1sen!2s!4v1792644201418!5m2!1sen!2s" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-col">
+                <h3>Contact Information</h3>
+                <p><strong>M&M Tree Removal Corp</strong></p>
+                <p>3800 Putnam Ave W Ste 1, Bronx, NY 10463</p>
+                <p><a href="tel:347-344-5681">Phone: 347-344-5681</a></p>
+                <p><a href="http://www.mmtreecutting.com/" target="_blank">Website: www.mmtreecutting.com</a></p>
+            </div>
+            <div class="footer-col">
+                <h3>Our Services</h3>
+                <a href="http://www.mmtreecutting.com/">Tree Removal</a>
+                <a href="http://www.mmtreecutting.com/">Affordable Tree Removal</a>
+                <a href="http://www.mmtreecutting.com/">Tree Service</a>
+                <a href="http://www.mmtreecutting.com/">Tree Removal Service</a>
+                <a href="http://www.mmtreecutting.com/">Tree Cutting</a>
+                <a href="http://www.mmtreecutting.com/">Emergency Tree Removal</a>
+            </div>
+            <div class="footer-col">
+                <h3>About Our Tree Services</h3>
+                <p><a href="https://www.google.com/maps?cid=15233596789067481607">At M&M Tree Removal Corp</a>, our tree removal and tree cutting solutions are engineered to combine safety, efficiency, and reliability. We remain a top choice in the Bronx for residential and commercial customers seeking expert tree care services.</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© M&M Tree Removal Corp. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
